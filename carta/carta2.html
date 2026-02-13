@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Persona Favorita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff0f3;
+            --pink-main: #ff85a2;
+            --pink-dark: #ff4d6d;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.8);
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background-image: url("img/snoopy2.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        /* --- LLUVIA DE CORAZONES --- */
+        #bg-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .bg-heart { position: absolute; color: var(--pink-main); animation: floatUp linear infinite; }
+        @keyframes floatUp {
+            from { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- TÍTULO PRINCIPAL --- */
+        .hero { text-align: center; padding: 60px 20px; }
+        .main-title { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: clamp(3.5rem, 12vw, 6rem); 
+            color: var(--pink-dark); 
+            margin: 0;
+            text-shadow: 3px 3px 0px var(--white);
+        }
+
+        /* --- SECCIÓN LIBROS INTERACTIVOS --- */
+        .books-section { padding: 50px 0; perspective: 2000px; }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 80px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .book {
+            width: 200px;
+            height: 280px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            margin: auto;
+            cursor: pointer;
+        }
+
+        /* Clase que se activa con JS */
+        .book.is-open { transform: rotateY(-20deg); }
+
+        .book-page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: var(--white);
+            border: 1px solid #ddd;
+            border-radius: 2px 10px 10px 2px;
+            transform-origin: left;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+            backface-visibility: hidden;
+        }
+
+        /* Portada */
+        .page-front {
+            z-index: 5;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--pink-main);
+        }
+        .page-front img { width: 85%; height: 70%; object-fit: cover; border-radius: 5px; border: 1px solid #eee; }
+        .page-front span { margin-top: 15px; font-weight: 600; color: var(--pink-dark); }
+
+        /* Páginas interiores */
+        .page-2 { z-index: 4; }
+        .page-3 { z-index: 3; }
+        .page-back { 
+            z-index: 2; 
+            background: #f9f9f9; 
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Animación al hacer clic */
+        .book.is-open .page-front { transform: rotateY(-160deg); }
+        .book.is-open .page-2 { transform: rotateY(-150deg); transition-delay: 0.1s; }
+        .book.is-open .page-3 { transform: rotateY(-140deg); transition-delay: 0.2s; }
+
+        .page-content {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        /* --- SECCIÓN MÚSICA PREMIUM --- */
+        .music-section { padding: 80px 20px; background: rgba(255, 240, 243, 0.5); }
+        .music-title { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 3.5rem; 
+            color: var(--pink-dark); 
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .music-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow);
+        }
+
+        .music-card:hover {
+            transform: scale(1.05) translateY(-5px);
+            background: var(--white);
+            border-color: var(--pink-main);
+        }
+
+        .music-img-wrapper {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .music-card img {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--pink-dark);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .music-card:hover .play-icon { opacity: 1; }
+
+        .music-info h4 { margin: 0; color: #333; font-size: 1rem; }
+        .music-info p { margin: 5px 0 0; color: #777; font-size: 0.8rem; }
+
+        footer { text-align: center; padding: 100px 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="bg-hearts"></div>
+
+    <header class="hero">
+        <h1 class="main-title">Tu Nombre Favorito</h1>
+    </header>
+
+    <main>
+        <section class="books-section">
+            <h2 style="text-align: center; color: var(--pink-dark); font-family: 'Dancing Script'; font-size: 3rem; margin-bottom: 50px;">Historias de Nosotros</h2>
+            <div class="books-grid" id="books-container">
+                </div>
+        </section>
+
+        <section class="music-section">
+            <h2 class="music-title">Música que suena a ti</h2>
+            <div class="music-grid" id="music-container">
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <h1 class="main-title" style="font-size: 5rem;">Te quiero</h1>
+        <div style="margin-top: 20px;">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG56Znd4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v6aOebdclSowSxD6Co/giphy.gif" width="150">
+        </div>
+    </footer>
+
+    <script>
+        // 1. GENERAR 6 LIBROS INTERACTIVOS
+        const booksContainer = document.getElementById('books-container');
+        const bookData = [
+            { img: 'img/foto1.jpg', titulo: 'Nuestro Inicio', p2: 'Todo comenzó un día...', p3: 'Jamás imaginé que serías mi todo.' },
+            { img: 'img/foto2.jpg', titulo: 'Cita Favorita', p2: 'Aquel café y tus ojos...', p3: 'Fue el momento perfecto.' },
+            { img: 'img/foto3.jpg', titulo: 'Primer Viaje', p2: 'El camino fue largo...', p3: 'Pero contigo fue cortito.' },
+            { img: 'img/foto4.jpg', titulo: 'Risas Juntos', p2: 'No hay sonido más bello...', p3: 'Que tu risa cada mañana.' },
+            { img: 'img/foto5.jpg', titulo: 'Días Lluviosos', p2: 'Abrazados viendo pelis...', p3: 'Mi lugar favorito es contigo.' },
+            { img: 'img/foto6.jpg', titulo: 'Para Siempre', p2: 'Esto es solo el inicio...', p3: 'Te amo más que ayer.' }
+        ];
+
+        bookData.forEach(data => {
+            const book = document.createElement('div');
+            book.className = 'book';
+            book.innerHTML = `
+                <div class="book-page page-front">
+                    <img src="${data.img}" alt="Foto">
+                    <span>${data.titulo}</span>
+                </div>
+                <div class="book-page page-2">
+                    <div class="page-content">
+                        <h4 style="color:var(--pink-dark)">Capítulo I</h4>
+                        <p>${data.p2}</p>
+                    </div>
+                </div>
+                <div class="book-page page-3">
+                    <div class="page-content">
+                        <h4 style="color:var(--pink-dark)">Capítulo II</h4>
+                        <p>${data.p3}</p>
+                    </div>
+                </div>
+                <div class="book-page page-back"></div>
+            `;
+            // Evento clic para abrir/cerrar
+            book.addEventListener('click', () => {
+                book.classList.toggle('is-open');
+            });
+            booksContainer.appendChild(book);
+        });
+
+        // 2. GENERAR 6 CANCIONES (SPOTIFY STYLE)
+        const musicContainer = document.getElementById('music-container');
+        const songs = [
+            { title: 'Yellow', artist: 'Coldplay', img: 'https://via.placeholder.com/80/e91e63/ffffff?text=♫', link: '#' },
+            { title: 'Perfect', artist: 'Ed Sheeran', img: 'https://via.placeholder.com/80/f44336/ffffff?text=♫', link: '#' },
+            { title: 'Lover', artist: 'Taylor Swift', img: 'https://via.placeholder.com/80/ff85a2/ffffff?text=♫', link: '#' },
+            { title: 'La Vie En Rose', artist: 'Edith Piaf', img: 'https://via.placeholder.com/80/9c27b0/ffffff?text=♫', link: '#' },
+            { title: 'Adore You', artist: 'Harry Styles', img: 'https://via.placeholder.com/80/2196f3/ffffff?text=♫', link: '#' },
+            { title: 'Everything', artist: 'Michael Bublé', img: 'https://via.placeholder.com/80/4caf50/ffffff?text=♫', link: '#' }
+        ];
+
+        songs.forEach(song => {
+            musicContainer.innerHTML += `
+                <a href="${song.link}" target="_blank" class="music-card">
+                    <div class="music-img-wrapper">
+                        <img src="${song.img}" alt="${song.title}">
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="music-info">
+                        <h4>${song.title}</h4>
+                        <p>${song.artist}</p>
+                    </div>
+                </a>
+            `;
+        });
+
+        // 3. LLUVIA DE CORAZONES (ES6)
+        const heartContainer = document.getElementById('bg-hearts');
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heartContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 300);
+    </script>
+</body>
+</html>

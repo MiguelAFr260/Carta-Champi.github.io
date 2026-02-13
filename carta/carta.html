@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Persona Favorita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff0f3;
+            --pink-main: #ff85a2;
+            --pink-dark: #ff4d6d;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            background-image: url("img/snoopy2.jpg");
+            background-size: cover;              /* Ajusta la imagen a toda la pantalla */
+      background-repeat: no-repeat;        /* Evita que se repita */
+      background-position: center;         /* Centra la imagen */
+      height: 100vh;                       /* Altura completa de la ventana */
+      margin: 0;
+        }
+
+        /* --- FONDO DE CORAZONES --- */
+        #bg-hearts {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .bg-heart {
+            position: absolute;
+            color: var(--pink-main);
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 10vw, 5rem);
+            color: var(--pink-dark);
+            margin-bottom: 20px;
+        }
+
+        /* --- IMAGEN CENTRAL (FUTURO 3D) --- */
+        .image-container {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        /* --- BOTÓN ABRIR --- */
+        .btn-abrir {
+            background-color: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .btn-abrir:hover {
+            transform: scale(1.1);
+            background-color: #d00000;
+        }
+
+        /* --- LA CARTA DESPLEGABLE --- */
+        .letter-display {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 0; /* Empieza en 0 para el despliegue */
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 1s ease;
+            position: relative;
+        }
+
+        .letter-display.active {
+            height: auto;
+            min-height: 200px;
+            padding: 40px;
+            border: 2px solid var(--pink-light);
+        }
+
+        #text-content {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: #444;
+            white-space: pre-line; /* Mantiene los saltos de línea */
+        }
+
+        /* --- SECCIÓN 6 LIBROS --- */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            padding: 50px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .book {
+            width: 160px; height: 230px;
+            perspective: 1000px;
+            margin: auto;
+        }
+
+        .book-cover {
+            width: 100%; height: 100%;
+            background: var(--pink-dark);
+            position: absolute; z-index: 5;
+            transform-origin: left; transition: 1s;
+            border-radius: 3px 8px 8px 3px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .book:hover .book-cover { transform: rotateY(-140deg); }
+
+        .book-page {
+            position: absolute; top: 5%; left: 5%;
+            width: 90%; height: 90%;
+            background: #fff; z-index: 1;
+            padding: 15px; border-radius: 0 5px 5px 0;
+            box-shadow: inset 2px 0 5px rgba(0,0,0,0.1);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-hearts"></div>
+
+    <header class="hero">
+        <h1 class="main-title">Nombre de Tu Novia</h1>
+        
+        <div class="image-container">
+            <img src="img/carta2.jpg" alt="Nuestro Momento" class="main-img" id="main-image">
+        </div>
+
+        <button class="btn-abrir" id="btn-abrir">Abrir Carta</button>
+
+        <div class="letter-display" id="letter-display">
+            <div id="text-content"></div>
+        </div>
+    </header>
+
+    <main>
+        <h2 style="text-align: center; color: var(--pink-dark); font-family: 'Dancing Script'; font-size: 3rem;">Nuestros Recuerdos</h2>
+        <div class="books-grid">
+            <script>
+                for(let i=1; i<=6; i++) {
+                    document.write(`
+                        <div class="book">
+                            <div class="book-cover">
+                                <span style="color:white; font-weight:bold;">Volumen ${i}</span>
+                            </div>
+                            <div class="book-page">
+                                <p><strong>Recuerdo ${i}:</strong><br>Aquí puedes escribir una anécdota especial que vivieron juntos.</p>
+                            </div>
+                        </div>
+                    `);
+                }
+            </script>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 50px;">
+        <h2 class="main-title" style="font-size: 3rem;">Te quiero</h2>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG56Znd4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v6aOebdclSowSxD6Co/giphy.gif" width="150">
+    </footer>
+
+    <script>
+        // 1. LLUVIA DE CORAZONES
+        const heartContainer = document.getElementById('bg-hearts');
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            heartContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+
+        // 2. LÓGICA DE LA CARTA "POCO A POCO"
+        const btnAbrir = document.getElementById('btn-abrir');
+        const letterDisplay = document.getElementById('letter-display');
+        const textContent = document.getElementById('text-content');
+
+        const mensaje = `Para la persona que ilumina mis días:
+
+        Quería decirte que eres lo más importante para mí. Cada momento a tu lado es un regalo, y aunque este sea solo un poco de código, lleva todo mi cariño.
+        
+        Gracias por ser como eres, por tu paciencia, por tus risas y por estar conmigo. Espero que este pequeño rincón te haga sentir tan especial como tú me haces sentir a mí cada día.
+
+        Te amo muchísimo.`;
+
+        let index = 0;
+
+        function typeWriter() {
+            if (index < mensaje.length) {
+                textContent.innerHTML += mensaje.charAt(index);
+                index++;
+                setTimeout(typeWriter, 50); // Velocidad de escritura
+            }
+        }
+
+        btnAbrir.addEventListener('click', () => {
+            letterDisplay.classList.add('active');
+            btnAbrir.style.display = 'none'; // Desaparece el botón
+            setTimeout(typeWriter, 1000); // Espera a que la carta se despliegue para empezar a escribir
+        });
+    </script>
+</body>
+</html>

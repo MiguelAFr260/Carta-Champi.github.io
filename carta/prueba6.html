@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Persona Favorita</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff0f3;
+            --pink-main: #ff85a2;
+            --pink-dark: #ff4d6d;
+            --white: #ffffff;
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-image: url("img/snoopy2.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* --- SECCIÓN DE LIBROS (ENFOQUE AQUÍ) --- */
+        .books-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 80px; padding: 40px; max-width: 1200px; margin: auto;
+            perspective: 2000px;
+        }
+
+        .book { 
+            width: 200px; height: 280px; position: relative; 
+            transform-style: preserve-3d; transition: transform 0.6s;
+            margin: auto; cursor: pointer;
+        }
+
+        /* Página Base (Texto) - Se queda estática al fondo */
+        .book-page {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            background: var(--white); border-radius: 2px 10px 10px 2px;
+            padding: 20px; box-sizing: border-box; border: 1px solid #ddd;
+        }
+
+        /* Página de Contenido (Texto) */
+        .page-content { 
+            z-index: 1; 
+            display: flex; flex-direction: column;
+            box-shadow: inset 5px 0 10px rgba(0,0,0,0.05);
+        }
+        .page-content h4 { margin: 0; color: var(--pink-dark); font-size: 1.1rem; border-bottom: 1px solid #eee; }
+        .page-content p { font-size: 0.85rem; line-height: 1.5; color: #555; margin-top: 15px; }
+
+        /* Página Frontal (Portada) - La que gira */
+        .page-front { 
+            z-index: 2; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border: 2px solid var(--pink-main);
+            transform-origin: left;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            backface-visibility: hidden; /* IMPORTANTE: evita el bug visual al girar */
+        }
+        .page-front img { width: 85%; height: 70%; object-fit: cover; border-radius: 5px; }
+        .page-front span { margin-top: 10px; font-weight: 600; color: var(--pink-dark); }
+
+        /* ESTADO ABIERTO: La portada gira y el libro se mueve un poco */
+        .book.is-open { transform: translateX(50px); }
+        .book.is-open .page-front { transform: rotateY(-160deg); }
+
+    </style>
+</head>
+<body>
+
+    <main>
+        <div class="books-grid" id="books-container"></div>
+    </main>
+
+    <script>
+        const booksContainer = document.getElementById('books-container');
+
+        const historias = [
+            { titulo: "Volumen 1", imagen: "img/mari1.jpeg", texto: "Este es el texto de la segunda página. Al dar otro clic, el libro se cerrará automáticamente." },
+            { titulo: "Volumen 2", imagen: "img/recuerdo2.jpg", texto: "Puedes escribir aquí lo que quieras. El sistema detecta si está abierto o cerrado para hacer el bucle." },
+            { titulo: "Volumen 3", imagen: "img/recuerdo3.jpg", texto: "¡Funciona en bucle infinito! Clic abre, clic cierra." }
+        ];
+
+        historias.forEach((h) => {
+            const book = document.createElement('div');
+            book.className = 'book';
+            
+            book.innerHTML = `
+                <div class="book-page page-content">
+                    <h4>${h.titulo}</h4>
+                    <p>${h.texto}</p>
+                </div>
+                <div class="book-page page-front">
+                    <img src="${h.imagen}" alt="${h.titulo}" onerror="this.src='https://via.placeholder.com/150'">
+                    <span>${h.titulo}</span>
+                </div>
+            `;
+
+            // Lógica de 2 clics en bucle
+            book.addEventListener('click', () => {
+                // toggle simplemente alterna: si tiene la clase se la quita, si no, se la pone.
+                book.classList.toggle('is-open');
+            });
+
+            booksContainer.appendChild(book);
+        });
+    </script>
+</body>
+</html>

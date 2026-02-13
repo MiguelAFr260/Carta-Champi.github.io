@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Persona Favorita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff0f3;
+            --pink-main: #ff85a2;
+            --pink-dark: #ff4d6d;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.8);
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background-image: url("img/snoopy2.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        /* --- LLUVIA DE CORAZONES --- */
+        #bg-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .bg-heart { position: absolute; color: var(--pink-main); animation: floatUp linear infinite; }
+        @keyframes floatUp {
+            from { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- CARTA (TU CÓDIGO FUENTE OPTIMIZADO) --- */
+        .hero { text-align: center; padding: 60px 20px; }
+        .main-title { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: clamp(3.5rem, 12vw, 6rem); 
+            color: var(--pink-dark); 
+            margin: 0;
+            text-shadow: 3px 3px 0px var(--white);
+        }
+
+        .btn-abrir {
+            background-color: var(--pink-dark);
+            color: white; border: none; padding: 15px 40px;
+            font-size: 1.2rem; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+            transition: all 0.3s; font-family: 'Poppins', sans-serif;
+            font-weight: 600; margin-top: 30px;
+        }
+
+        .btn-abrir:hover { transform: scale(1.1); background-color: #d00000; }
+
+        .letter-display {
+            max-width: 600px; margin: 30px auto; background: white;
+            padding: 0; height: 0; overflow: hidden;
+            border-radius: 15px; box-shadow: var(--shadow);
+            transition: all 1s ease; position: relative;
+        }
+
+        .letter-display.active {
+            height: auto; min-height: 200px; padding: 40px;
+            border: 2px solid var(--pink-main);
+        }
+
+        #text-content {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem; line-height: 1.6; color: #444;
+            white-space: pre-line; text-align: left;
+        }
+
+        /* --- SECCIÓN LIBROS INTERACTIVOS --- */
+        .books-section { padding: 50px 0; perspective: 2000px; }
+        .books-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 80px; padding: 40px; max-width: 1200px; margin: auto;
+        }
+        .book {
+            width: 200px; height: 280px; position: relative;
+            transform-style: preserve-3d; transition: transform 0.5s;
+            margin: auto; cursor: pointer;
+        }
+        .book.is-open { transform: rotateY(-20deg); }
+        .book-page {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            background: var(--white); border: 1px solid #ddd;
+            border-radius: 2px 10px 10px 2px; transform-origin: left;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 20px; box-sizing: border-box; backface-visibility: hidden;
+        }
+        .page-front { z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid var(--pink-main); }
+        .page-front img { width: 85%; height: 70%; object-fit: cover; border-radius: 5px; }
+        .book.is-open .page-front { transform: rotateY(-160deg); }
+        .page-2 { z-index: 4; }
+        .book.is-open .page-2 { transform: rotateY(-150deg); transition-delay: 0.1s; }
+        .page-3 { z-index: 3; }
+        .book.is-open .page-3 { transform: rotateY(-140deg); transition-delay: 0.2s; }
+        .page-back { z-index: 2; background: #f9f9f9; }
+
+        /* --- SECCIÓN MÚSICA PREMIUM --- */
+        .music-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; max-width: 1000px; margin: 40px auto; padding: 0 20px;
+        }
+        .music-card {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border-radius: 20px; padding: 15px; display: flex; align-items: center;
+            text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: 0.4s;
+        }
+        .music-card:hover { transform: scale(1.05); background: var(--white); }
+        .music-card img { width: 80px; height: 80px; border-radius: 12px; object-fit: cover; margin-right: 20px; }
+
+        footer { text-align: center; padding: 100px 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="bg-hearts"></div>
+
+    <header class="hero">
+        <h1 class="main-title">Nombre de Tu Novia</h1>
+        
+        <div class="image-container">
+            <img src="img/carta2.jpg" alt="Nuestro Momento" class="main-img" id="main-image">
+        </div>
+
+        <button class="btn-abrir" id="btn-abrir">Abrir Carta</button>
+
+        <div class="letter-display" id="letter-display">
+            <div id="text-content"></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="books-section">
+            <h2 style="text-align: center; color: var(--pink-dark); font-family: 'Dancing Script'; font-size: 3rem;">Nuestros Recuerdos</h2>
+            <div class="books-grid" id="books-container"></div>
+        </section>
+
+        <section class="music-section">
+            <h2 style="text-align: center; color: var(--pink-dark); font-family: 'Dancing Script'; font-size: 3rem;">Música que suena a ti</h2>
+            <div class="music-grid" id="music-container"></div>
+        </section>
+    </main>
+
+    <footer>
+        <h2 class="main-title" style="font-size: 4rem;">Te quiero</h2>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG56Znd4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v6aOebdclSowSxD6Co/giphy.gif" width="150">
+    </footer>
+
+    <script>
+        // 1. LÓGICA DE LA CARTA (RECUPERADA DE TU CÓDIGO)
+        const btnAbrir = document.getElementById('btn-abrir');
+        const letterDisplay = document.getElementById('letter-display');
+        const textContent = document.getElementById('text-content');
+        const mensaje = `Para la persona que ilumina mis días:\n\nQuería decirte que eres lo más importante para mí. Cada momento a tu lado es un regalo, y aunque este sea solo un poco de código, lleva todo mi cariño.\n\nGracias por ser como eres, por tu paciencia, por tus risas y por estar conmigo. Espero que este pequeño rincón te haga sentir tan especial como tú me haces sentir a mí cada día.\n\nTe amo muchísimo.`;
+
+        let index = 0;
+        function typeWriter() {
+            if (index < mensaje.length) {
+                textContent.innerHTML += mensaje.charAt(index);
+                index++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        btnAbrir.addEventListener('click', () => {
+            letterDisplay.classList.add('active');
+            btnAbrir.style.display = 'none';
+            setTimeout(typeWriter, 1000);
+        });
+
+        // 2. GENERAR 6 LIBROS INTERACTIVOS
+        const booksContainer = document.getElementById('books-container');
+        for(let i=1; i<=6; i++) {
+            const book = document.createElement('div');
+            book.className = 'book';
+            book.innerHTML = `
+                <div class="book-page page-front">
+                    <img src="img/recuerdo${i}.jpg" alt="Foto">
+                    <span style="margin-top:10px">Volumen ${i}</span>
+                </div>
+                <div class="book-page page-2"><p>Aquí va tu primera anécdota del recuerdo ${i}...</p></div>
+                <div class="book-page page-3"><p>Y aquí la continuación de esa historia especial...</p></div>
+                <div class="book-page page-back"></div>
+            `;
+            book.addEventListener('click', () => book.classList.toggle('is-open'));
+            booksContainer.appendChild(book);
+        }
+
+        // 3. GENERAR 6 CANCIONES
+        const musicContainer = document.getElementById('music-container');
+        const canciones = [
+            {t: 'Canción 1', a: 'Artista 1', img: 'img/c1.jpg', link: '#'},
+            {t: 'Canción 2', a: 'Artista 2', img: 'img/c2.jpg', link: '#'},
+            {t: 'Canción 3', a: 'Artista 3', img: 'img/c3.jpg', link: '#'},
+            {t: 'Canción 4', a: 'Artista 4', img: 'img/c4.jpg', link: '#'},
+            {t: 'Canción 5', a: 'Artista 5', img: 'img/c5.jpg', link: '#'},
+            {t: 'Canción 6', a: 'Artista 6', img: 'img/c6.jpg', link: '#'}
+        ];
+        canciones.forEach(c => {
+            musicContainer.innerHTML += `
+                <a href="${c.link}" target="_blank" class="music-card">
+                    <img src="${c.img}" alt="${c.t}">
+                    <div class="music-info"><h4>${c.t}</h4><p>${c.a}</p></div>
+                </a>
+            `;
+        });
+
+        // 4. CORAZONES
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.getElementById('bg-hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 400);
+    </script>
+</body>
+</html>

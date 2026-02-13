@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Persona Favorita</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff0f3;
+            --pink-main: #ff85a2;
+            --pink-dark: #ff4d6d;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.8);
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+            --spotify-green: #1DB954;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background-image: url("img/snoopy2.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        /* --- CORAZONES --- */
+        #bg-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .bg-heart { position: absolute; color: var(--pink-main); animation: floatUp linear infinite; }
+        @keyframes floatUp {
+            from { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- CARTA --- */
+        .hero { text-align: center; padding: 60px 20px; }
+        .main-title { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: clamp(3.5rem, 12vw, 6rem); 
+            color: var(--pink-dark); 
+            text-shadow: 3px 3px 0px var(--white);
+        }
+
+        .btn-abrir {
+            background-color: var(--pink-dark);
+            color: white; border: none; padding: 15px 40px;
+            font-size: 1.2rem; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+            transition: 0.3s; font-weight: 600; margin-top: 30px;
+        }
+
+        .letter-display {
+            max-width: 600px; margin: 30px auto; background: white;
+            padding: 0; height: 0; overflow: hidden;
+            border-radius: 15px; box-shadow: var(--shadow);
+            transition: all 1s ease;
+        }
+        .letter-display.active { height: auto; min-height: 200px; padding: 40px; border: 2px solid var(--pink-main); }
+        #text-content { font-family: 'Dancing Script', cursive; font-size: 1.5rem; line-height: 1.6; color: #444; white-space: pre-line; text-align: left; }
+
+        /* --- LIBROS CON DIFUMINADO --- */
+        .books-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 80px; padding: 40px; max-width: 1200px; margin: auto;
+        }
+        .book { width: 200px; height: 280px; position: relative; transform-style: preserve-3d; transition: 0.5s; margin: auto; cursor: pointer; }
+        .book.is-open { transform: rotateY(-20deg); }
+        
+        .book-page {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            background: var(--white); border: 1px solid #ddd;
+            border-radius: 2px 10px 10px 2px; transform-origin: left;
+            transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 20px; box-sizing: border-box; backface-visibility: hidden;
+            overflow-y: auto;
+        }
+
+        .page-front { z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid var(--pink-main); overflow: hidden; }
+        .page-front img { width: 85%; height: 70%; object-fit: cover; border-radius: 5px; }
+        .book.is-open .page-front { transform: rotateY(-160deg); }
+        .page-2 { z-index: 4; }
+        .book.is-open .page-2 { transform: rotateY(-150deg); transition-delay: 0.1s; }
+        .page-3 { z-index: 3; }
+        .book.is-open .page-3 { transform: rotateY(-140deg); transition-delay: 0.2s; }
+        
+        .page-2 h4, .page-3 h4 { margin-top: 0; color: var(--pink-dark); font-size: 1rem; }
+        .page-2 p, .page-3 p { font-size: 0.85rem; line-height: 1.4; color: #555; }
+
+        /* --- MÚSICA --- */
+        .music-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; max-width: 1000px; margin: 40px auto; padding: 0 20px;
+        }
+        .music-card {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border-radius: 20px; padding: 15px; display: flex; align-items: center;
+            color: inherit; box-shadow: var(--shadow); 
+            transition: 0.4s; border: 1px solid transparent; cursor: pointer;
+        }
+        .music-card:hover { transform: scale(1.05); background: var(--white); border-color: var(--pink-main); }
+        .music-card.playing { border-color: var(--spotify-green); background: var(--white); }
+        .music-card img { width: 80px; height: 80px; border-radius: 12px; object-fit: cover; margin-right: 20px; }
+        .music-controls { margin-left: auto; display: flex; gap: 15px; color: var(--pink-dark); font-size: 1.2rem; }
+        .music-card:hover .fa-play { color: var(--spotify-green); }
+
+        footer { text-align: center; padding: 100px 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="bg-hearts"></div>
+
+    <header class="hero">
+        <h1 class="main-title">Nombre de Tu Novia</h1>
+        <button class="btn-abrir" id="btn-abrir">Abrir Carta</button>
+        <div class="letter-display" id="letter-display">
+            <div id="text-content"></div>
+        </div>
+    </header>
+
+    <main>
+        <h2 style="text-align: center; color: var(--pink-dark); font-family: 'Dancing Script'; font-size: 3rem;">Nuestros Recuerdos</h2>
+        <div class="books-grid" id="books-container"></div>
+
+        <h2 style="text-align: center; color: var(--pink-dark); font-family: 'Dancing Script'; font-size: 3rem; margin-top: 50px;">Música que suena a ti</h2>
+        <div class="music-grid" id="music-container"></div>
+    </main>
+
+    <footer>
+        <h2 class="main-title" style="font-size: 4rem;">Te quiero</h2>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG56Znd4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v6aOebdclSowSxD6Co/giphy.gif" width="150">
+    </footer>
+
+    <script>
+        // --- LÓGICA CARTA ---
+        const btnAbrir = document.getElementById('btn-abrir');
+        const letterDisplay = document.getElementById('letter-display');
+        const textContent = document.getElementById('text-content');
+        const mensaje = `Para la persona que ilumina mis días:\n\nQuería decirte que eres lo más importante para mí. Cada momento a tu lado es un regalo, y aunque este sea solo un poco de código, lleva todo mi cariño.\n\nGracias por ser como eres, por tu paciencia, por tus risas y por estar conmigo.\n\nTe amo muchísimo.`;
+        
+        let index = 0;
+        function typeWriter() {
+            if (index < mensaje.length) {
+                textContent.innerHTML += mensaje.charAt(index);
+                index++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        btnAbrir.addEventListener('click', () => {
+            letterDisplay.classList.add('active');
+            btnAbrir.style.display = 'none';
+            setTimeout(typeWriter, 1000);
+        });
+
+        // --- GENERAR LIBROS ---
+        const booksContainer = document.getElementById('books-container');
+        // EDITA AQUÍ TUS TEXTOS, COLORES E IMÁGENES DE PORTADA PARA CADA LIBRO
+        const historias = [
+            { titulo: "Volumen 1", imagen: "img/mari1.jpeg", color: "linear-gradient(135deg, #fff5f5, #ffd1d1)", p2: "Tu texto aquí para la página 2 del libro 1...", p3: "Más texto para la página 3 del libro 1..." },
+            { titulo: "Volumen 2", imagen: "img/recuerdo2.jpg", color: "linear-gradient(135deg, #f5faff, #d1e9ff)", p2: "Tu texto aquí para la página 2 del libro 2...", p3: "Más texto para la página 3 del libro 2..." },
+            { titulo: "Volumen 3", imagen: "img/recuerdo3.jpg", color: "linear-gradient(135deg, #fafff5, #d1ffd6)", p2: "Tu texto aquí para la página 2 del libro 3...", p3: "Más texto para la página 3 del libro 3..." },
+            { titulo: "Volumen 4", imagen: "img/recuerdo4.jpg", color: "linear-gradient(135deg, #fffcf5, #ffedcf)", p2: "Tu texto aquí para la página 2 del libro 4...", p3: "Más texto para la página 3 del libro 4..." },
+            { titulo: "Volumen 5", imagen: "img/recuerdo5.jpg", color: "linear-gradient(135deg, #fcf5ff, #ecd1ff)", p2: "Tu texto aquí para la página 2 del libro 5...", p3: "Más texto para la página 3 del libro 5..." },
+            { titulo: "Volumen 6", imagen: "img/recuerdo6.jpg", color: "linear-gradient(135deg, #fff5fe, #ffd1f7)", p2: "Tu texto aquí para la página 2 del libro 6...", p3: "Más texto para la página 3 del libro 6..." }
+        ];
+
+        historias.forEach((h, i) => {
+            const book = document.createElement('div');
+            book.className = 'book';
+            book.innerHTML = `
+                <div class="book-page page-front">
+                    <img src="${h.imagen}" alt="${h.titulo}"> <span style="margin-top:10px">${h.titulo}</span>
+                </div>
+                <div class="book-page page-2" style="background: ${h.color}"><h4>Capítulo I</h4><p>${h.p2}</p></div>
+                <div class="book-page page-3" style="background: ${h.color}"><h4>Capítulo II</h4><p>${h.p3}</p></div>
+                <div class="book-page page-back"></div>
+            `;
+            book.addEventListener('click', () => book.classList.toggle('is-open'));
+            booksContainer.appendChild(book);
+        });
+
+        // --- MÚSICA INTERNA ---
+        const musicContainer = document.getElementById('music-container');
+        let musicaActual = null;
+
+        const canciones = [
+            { titulo: 'La Constante', artista: 'Bunbury', imagen: 'img/laconstante2.jpg', archivo: 'audio/musica1.mp3' },
+            { titulo: 'Canción 2', artista: 'Artista 2', imagen: 'img/musica2.jpg', archivo: 'audio/musica2.mp3' },
+            { titulo: 'Canción 3', artista: 'Artista 3', imagen: 'img/musica3.jpg', archivo: 'audio/musica3.mp3' },
+            { titulo: 'Canción 4', artista: 'Artista 4', imagen: 'img/musica4.jpg', archivo: 'audio/musica4.mp3' },
+            { titulo: 'Canción 5', artista: 'Artista 5', imagen: 'img/musica5.jpg', archivo: 'audio/musica5.mp3' },
+            { titulo: 'Canción 6', artista: 'Artista 6', imagen: 'img/musica6.jpg', archivo: 'audio/musica6.mp3' }
+        ];
+
+        canciones.forEach(c => {
+            const card = document.createElement('div');
+            card.className = 'music-card';
+            const audio = new Audio(c.archivo);
+            card.innerHTML = `
+                <img src="${c.imagen}" alt="${c.titulo}">
+                <div class="music-info"><h4>${c.titulo}</h4><p>${c.artista}</p></div>
+                <div class="music-controls">
+                    <i class="fa-solid fa-heart"></i>
+                    <i class="fa-solid fa-play btn-icon"></i>
+                </div>
+            `;
+            card.addEventListener('click', () => {
+                if (musicaActual && musicaActual !== audio) {
+                    musicaActual.pause();
+                    musicaActual.currentTime = 0;
+                    document.querySelectorAll('.music-card').forEach(m => m.classList.remove('playing'));
+                    document.querySelectorAll('.btn-icon').forEach(i => i.classList.replace('fa-pause', 'fa-play'));
+                }
+                if (audio.paused) {
+                    audio.play(); musicaActual = audio;
+                    card.classList.add('playing');
+                    card.querySelector('.btn-icon').classList.replace('fa-play', 'fa-pause');
+                } else {
+                    audio.pause(); card.classList.remove('playing');
+                    card.querySelector('.btn-icon').classList.replace('fa-pause', 'fa-play');
+                }
+            });
+            musicContainer.appendChild(card);
+        });
+
+        // --- CORAZONES ---
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart'; heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.getElementById('bg-hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 400);
+    </script>
+</body>
+</html>
